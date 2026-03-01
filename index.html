@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>000 Tech | AI & 데이터 솔루션 혁신 기업</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        tech: {
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            blue: '#3b82f6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Pretendard', sans-serif; background-color: #020617; color: #f8fafc; overflow-x: hidden; }
+        
+        /* Subtle fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient Text for Tech feel */
+        .text-gradient-tech {
+            background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Cyberpunk/Tech Glow */
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Abstract Background Grid */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-tech-cyan selection:text-white bg-grid">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <span class="font-extrabold text-2xl tracking-tight text-white">000<span class="text-tech-cyan">.Tech</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#vision" class="text-slate-300 hover:text-tech-cyan transition-colors text-sm font-semibold tracking-wide">비전</a>
+                    <a href="#solutions" class="text-slate-300 hover:text-tech-cyan transition-colors text-sm font-semibold tracking-wide">솔루션</a>
+                    <a href="#cases" class="text-slate-300 hover:text-tech-cyan transition-colors text-sm font-semibold tracking-wide">적용 사례</a>
+                    <a href="#contact" class="bg-gradient-to-r from-tech-cyan to-tech-emerald text-white px-6 py-2 rounded-md transition-all text-sm font-bold shadow-lg hover:shadow-cyan-500/50">프로젝트 의뢰</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Audio Player (Tech/Corporate Future Bass) -->
+    <div class="fixed bottom-6 right-6 z-50 bg-slate-900 shadow-2xl rounded-full px-4 py-3 flex items-center space-x-3 border border-slate-700 fade-in visible glow-effect">
+        <button id="audio-toggle" class="w-10 h-10 rounded-full bg-gradient-to-r from-tech-cyan to-tech-emerald text-white flex items-center justify-center hover:opacity-90 transition shadow-md">
+            <i class="fas fa-play ml-1" id="audio-icon"></i>
+        </button>
+        <div class="flex flex-col">
+            <span class="text-xs font-bold text-white tracking-wider">000 CORPORATE BGM</span>
+            <span class="text-[10px] text-tech-cyan">Innovation (Future Bass)</span>
+        </div>
+        <!-- Hidden Audio Element -->
+        <audio id="bgm-audio" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Abstract AI 3D Render Background Placeholder -->
+        <div class="absolute inset-0 z-0 opacity-40 mix-blend-screen">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop" alt="Cyber Tech Background" class="w-full h-full object-cover">
+        </div>
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-slate-950/80 to-slate-950 z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-medium text-tech-cyan mb-8 backdrop-blur-sm fade-in visible">
+                <span class="w-2 h-2 rounded-full bg-tech-emerald animate-pulse"></span>
+                차세대 AI 솔루션 정식 런칭
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight fade-in visible" style="transition-delay: 100ms;">
+                비즈니스의 한계를 부수는<br>
+                <span class="text-gradient-tech">압도적 디지털 혁신</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 mb-12 max-w-3xl mx-auto font-light leading-relaxed fade-in visible" style="transition-delay: 200ms;">
+                000 Tech는 데이터를 통찰력으로, 복잡성을 단순함으로 변환합니다.<br>
+                당신의 기업을 다음 단계로 진화시킬 지능형 인프라를 경험하십시오.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in visible" style="transition-delay: 300ms;">
+                <a href="#contact" class="bg-gradient-to-r from-tech-cyan to-tech-emerald text-white px-8 py-4 rounded-lg font-bold text-lg hover:shadow-lg hover:shadow-cyan-500/30 transition transform hover:-translate-y-1">
+                    솔루션 도입 문의
+                </a>
+                <a href="#solutions" class="bg-slate-800 border border-slate-700 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-slate-700 transition">
+                    서비스 알아보기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / Partners -->
+    <section class="py-12 border-y border-slate-800 bg-slate-900/50 backdrop-blur-sm relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-slate-800">
+                <div class="fade-in">
+                    <p class="text-4xl font-black text-white mb-1">99.9<span class="text-tech-cyan">%</span></p>
+                    <p class="text-xs text-slate-500 font-bold tracking-widest uppercase">System Uptime</p>
+                </div>
+                <div class="fade-in" style="transition-delay: 100ms;">
+                    <p class="text-4xl font-black text-white mb-1">150<span class="text-tech-cyan">+</span></p>
+                    <p class="text-xs text-slate-500 font-bold tracking-widest uppercase">Enterprise Clients</p>
+                </div>
+                <div class="fade-in" style="transition-delay: 200ms;">
+                    <p class="text-4xl font-black text-white mb-1">50<span class="text-tech-cyan">M+</span></p>
+                    <p class="text-xs text-slate-500 font-bold tracking-widest uppercase">Data Processed (TB)</p>
+                </div>
+                <div class="fade-in" style="transition-delay: 300ms;">
+                    <p class="text-4xl font-black text-white mb-1">24<span class="text-tech-cyan">/7</span></p>
+                    <p class="text-xs text-slate-500 font-bold tracking-widest uppercase">Tech Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision / About -->
+    <section id="vision" class="py-24 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2 fade-in">
+                    <div class="relative">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-tech-cyan to-tech-emerald rounded-2xl blur opacity-30"></div>
+                        <!-- AI Generated 3D Server/Tech abstract image -->
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop" alt="Technology Innovation" class="relative rounded-2xl shadow-2xl border border-slate-700">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 fade-in">
+                    <p class="text-tech-cyan font-bold mb-3 tracking-widest uppercase text-sm">Our Vision</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6 leading-tight">
+                        데이터가 흐르는 곳에<br>
+                        <span class="text-gradient-tech">새로운 비즈니스가 탄생합니다</span>
+                    </h2>
+                    <p class="text-slate-400 mb-6 leading-relaxed font-light">
+                        우리는 단순히 코드를 작성하지 않습니다. 000 Tech는 기업의 본질적인 문제를 파악하고, 최신 AI와 클라우드 기술을 활용하여 가장 효율적이고 안정적인 시스템 아키텍처를 설계합니다.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-slate-300 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                            <i class="fas fa-microchip text-tech-cyan mr-4 text-xl"></i>
+                            <span>자체 개발 AI 엔진을 통한 업무 자동화율 300% 향상</span>
+                        </li>
+                        <li class="flex items-center text-slate-300 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+                            <i class="fas fa-cloud text-tech-cyan mr-4 text-xl"></i>
+                            <span>무중단 배포를 지원하는 유연한 클라우드 인프라 구축</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Solutions -->
+    <section id="solutions" class="py-24 bg-slate-900 relative z-20 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-tech-emerald font-bold mb-2 tracking-widest uppercase text-sm">Core Solutions</p>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">압도적 퍼포먼스를 위한 기술</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Solution 1 -->
+                <div class="bg-slate-950 rounded-2xl p-8 border border-slate-800 hover:border-tech-cyan transition-colors duration-300 fade-in group">
+                    <div class="w-14 h-14 bg-slate-900 rounded-xl flex items-center justify-center text-tech-cyan text-2xl mb-6 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">인공지능 모델링</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">방대한 기업 데이터를 학습하여 수요 예측, 이미지 분석, 자연어 처리 등 맞춤형 AI 모델을 구축하고 API 형태로 제공합니다.</p>
+                    <a href="#" class="text-tech-cyan text-sm font-bold flex items-center group-hover:text-white transition-colors">
+                        자세히 보기 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Solution 2 -->
+                <div class="bg-slate-950 rounded-2xl p-8 border border-slate-800 hover:border-tech-emerald transition-colors duration-300 fade-in group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-slate-900 rounded-xl flex items-center justify-center text-tech-emerald text-2xl mb-6 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">빅데이터 파이프라인</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">실시간으로 쏟아지는 데이터를 수집, 정제, 분석하여 경영진이 즉각적인 의사결정을 내릴 수 있는 대시보드를 구축합니다.</p>
+                    <a href="#" class="text-tech-emerald text-sm font-bold flex items-center group-hover:text-white transition-colors">
+                        자세히 보기 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Solution 3 -->
+                <div class="bg-slate-950 rounded-2xl p-8 border border-slate-800 hover:border-tech-blue transition-colors duration-300 fade-in group" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-slate-900 rounded-xl flex items-center justify-center text-tech-blue text-2xl mb-6 group-hover:scale-110 transition-transform shadow-[0_0_15px_rgba(59,130,246,0.2)]">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">블록체인 보안 & 서버</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">분산 원장 기술을 활용한 무결성 보안 시스템과, 트래픽 폭주에도 견디는 Auto-scaling 서버 아키텍처를 설계합니다.</p>
+                    <a href="#" class="text-tech-blue text-sm font-bold flex items-center group-hover:text-white transition-colors">
+                        자세히 보기 <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Cases Section -->
+    <section id="cases" class="py-24 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <p class="text-tech-blue font-bold mb-2 tracking-widest uppercase text-sm">Success Stories</p>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">산업별 디지털 혁신 사례</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Case 1 -->
+                <div class="bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 hover:border-tech-cyan transition-all duration-300 fade-in group hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] flex flex-col">
+                    <div class="h-48 overflow-hidden relative border-b border-slate-800">
+                        <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-transparent transition-colors z-10 duration-500"></div>
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Smart Factory">
+                    </div>
+                    <div class="p-8 relative flex-1 flex flex-col">
+                        <span class="absolute -top-4 right-6 bg-slate-900 text-tech-cyan text-xs font-bold px-3 py-1 rounded-full border border-slate-700 shadow-lg">제조 / 생산</span>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-tech-cyan transition-colors">스마트 팩토리 수율 예측 AI</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-1">생산 공정의 수만 가지 센서 데이터를 실시간 분석하여 불량 발생을 사전에 차단하고, 에너지 효율을 극대화한 자동화 솔루션.</p>
+                        <div class="flex items-center justify-between text-xs text-slate-500 font-medium border-t border-slate-800 pt-4">
+                            <span>도입: A전자 (Enterprise)</span>
+                            <span class="text-tech-emerald font-bold">불량률 45% 감소</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 hover:border-tech-emerald transition-all duration-300 fade-in group hover:shadow-[0_0_20px_rgba(16,185,129,0.15)] flex flex-col" style="transition-delay: 100ms;">
+                    <div class="h-48 overflow-hidden relative border-b border-slate-800">
+                        <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-transparent transition-colors z-10 duration-500"></div>
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Data Dashboard">
+                    </div>
+                    <div class="p-8 relative flex-1 flex flex-col">
+                        <span class="absolute -top-4 right-6 bg-slate-900 text-tech-emerald text-xs font-bold px-3 py-1 rounded-full border border-slate-700 shadow-lg">금융 / 핀테크</span>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-tech-emerald transition-colors">이상 거래 탐지(FDS) 시스템</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-1">딥러닝 기반의 패턴 인식 기술을 적용하여, 초당 수천 건의 금융 거래 중 비정상적인 거래를 0.01초 만에 식별하고 차단합니다.</p>
+                        <div class="flex items-center justify-between text-xs text-slate-500 font-medium border-t border-slate-800 pt-4">
+                            <span>도입: B금융그룹</span>
+                            <span class="text-tech-emerald font-bold">탐지 정확도 99.8%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 hover:border-tech-blue transition-all duration-300 fade-in group hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] flex flex-col" style="transition-delay: 200ms;">
+                    <div class="h-48 overflow-hidden relative border-b border-slate-800">
+                        <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-transparent transition-colors z-10 duration-500"></div>
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2034&auto=format&fit=crop" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" alt="Network Nodes">
+                    </div>
+                    <div class="p-8 relative flex-1 flex flex-col">
+                        <span class="absolute -top-4 right-6 bg-slate-900 text-tech-blue text-xs font-bold px-3 py-1 rounded-full border border-slate-700 shadow-lg">이커머스 / 리테일</span>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-tech-blue transition-colors">초개인화 상품 추천 엔진</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6 flex-1">사용자의 행동 데이터와 구매 패턴을 실시간으로 분석하여, 가장 전환 확률이 높은 상품을 큐레이션 하는 맞춤형 AI 알고리즘.</p>
+                        <div class="flex items-center justify-between text-xs text-slate-500 font-medium border-t border-slate-800 pt-4">
+                            <span>도입: C쇼핑몰</span>
+                            <span class="text-tech-emerald font-bold">매출 전환율 +32%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center fade-in">
+                <a href="#contact" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors text-sm font-medium">
+                    더 많은 혁신 사례가 궁금하신가요? <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- B2B Contact / CTA -->
+    <section id="contact" class="py-24 relative z-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 fade-in">
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-10 md:p-16 border border-slate-700 shadow-2xl relative overflow-hidden">
+                <!-- Decorative elements -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-tech-cyan rounded-full mix-blend-screen filter blur-[100px] opacity-20"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-tech-emerald rounded-full mix-blend-screen filter blur-[100px] opacity-20"></div>
+                
+                <div class="relative z-10 text-center">
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6">
+                        귀사의 혁신을 위한<br>첫 걸음을 내딛으세요
+                    </h2>
+                    <p class="text-slate-300 mb-10 text-lg max-w-2xl mx-auto font-light">
+                        단순한 외주 개발을 넘어, 비즈니스 파트너로서 함께 고민합니다.<br>
+                        원하시는 솔루션의 규모와 예산을 편하게 남겨주시면, 전문 엔지니어가 최적의 로드맵을 제안해 드립니다.
+                    </p>
+                    
+                    <a href="https://open.kakao.com/o/대표님_오픈채팅링크" target="_blank" class="inline-flex items-center justify-center bg-white text-slate-950 px-10 py-5 text-lg font-bold hover:bg-slate-200 transition-colors rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.2)] w-full md:w-auto">
+                        <i class="fas fa-paper-plane mr-3"></i> B2B 프로젝트 제안 및 상담하기
+                    </a>
+                    
+                    <p class="mt-6 text-sm text-slate-500">
+                        영업일 기준 24시간 이내에 전담 매니저가 회신해 드립니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-500 py-12 border-t border-slate-900 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
+            <div>
+                <span class="font-extrabold text-xl tracking-tight text-white block mb-4">000<span class="text-tech-cyan">.Tech</span></span>
+                <p class="mb-1 text-slate-400">상호: 000 | 대표: 김00</p>
+                <p class="mb-1">사업자등록번호: 000-00-00000</p>
+                <p class="mb-4">소재지: 경기도 수원시 ㅇㅇ구 ㅇㅇ동</p>
+                <p>E. b2b_contact@email.com | T. 031-000-0000</p>
+            </div>
+            
+            <div class="md:text-right flex flex-col justify-between">
+                <div class="flex space-x-4 md:justify-end mb-6">
+                    <a href="#" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center text-slate-400 hover:text-tech-cyan transition border border-slate-800 hover:border-tech-cyan"><i class="fab fa-linkedin-in text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-900 rounded-full flex items-center justify-center text-slate-400 hover:text-tech-cyan transition border border-slate-800 hover:border-tech-cyan"><i class="fab fa-github text-lg"></i></a>
+                </div>
+                <!-- B2B Portfolio Badge -->
+                <div class="mt-auto pt-6 border-t border-slate-900 inline-block text-left md:text-right">
+                    <p class="text-xs text-slate-600">
+                        Designed & Powered by <strong class="text-tech-cyan font-bold">000</strong><br>
+                        * 본 사이트의 에셋(3D 아트웍, 기업형 BGM)은 AI 기술을 통해 커스텀 제작되었습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Intersection Observer for scroll animations (fade-in)
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Navbar background change on scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-slate-950/90', 'backdrop-blur-md', 'border-b', 'border-slate-800');
+                    navbar.classList.remove('bg-transparent');
+                } else {
+                    navbar.classList.add('bg-transparent');
+                    navbar.classList.remove('bg-slate-950/90', 'backdrop-blur-md', 'border-b', 'border-slate-800');
+                }
+            });
+
+            // Audio Player Logic (Tech Corporate BGM)
+            const audioToggleBtn = document.getElementById('audio-toggle');
+            const audioIcon = document.getElementById('audio-icon');
+            const bgmAudio = document.getElementById('bgm-audio');
+            let isPlaying = false;
+
+            audioToggleBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgmAudio.pause();
+                    audioIcon.classList.remove('fa-pause', 'ml-0');
+                    audioIcon.classList.add('fa-play', 'ml-1');
+                    audioToggleBtn.classList.remove('animate-pulse');
+                } else {
+                    bgmAudio.volume = 0.4;
+                    bgmAudio.play().then(() => {
+                        audioIcon.classList.remove('fa-play', 'ml-1');
+                        audioIcon.classList.add('fa-pause', 'ml-0');
+                        audioToggleBtn.classList.add('animate-pulse');
+                    }).catch(error => {
+                        console.log("Audio playback failed", error);
+                    });
+                }
+                isPlaying = !isPlaying;
+            });
+        });
+    </script>
+</body>
+</html>
